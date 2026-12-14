@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restart Now · Antigravity</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: var(--color-background-primary, #ffffff);
+      --bg-2: var(--color-background-secondary, #f6f7f9);
+      --bg-3: var(--color-background-tertiary, #eceff3);
+      --fg: var(--color-text-primary, #181a1f);
+      --fg-2: var(--color-text-secondary, #5c6370);
+      --border: var(--color-border-primary, rgba(128, 136, 150, 0.24));
+      --accent: var(--color-text-info, #2563eb);
+      --accent-bg: var(--color-background-info, rgba(37, 99, 235, 0.12));
+      --ok: var(--color-text-success, #16a34a);
+      --ok-bg: var(--color-background-success, rgba(22, 163, 74, 0.12));
+      --warn: var(--color-text-warning, #d97706);
+      --warn-bg: var(--color-background-warning, rgba(217, 119, 6, 0.14));
+      --danger: var(--color-text-danger, #dc2626);
+      --danger-bg: var(--color-background-danger, rgba(220, 38, 38, 0.12));
+      --font: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 4px;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 11.5px;
+      color: var(--fg-2);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) { opacity: 0.9; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border-color: var(--danger);
+      color: var(--danger);
+      min-width: 110px;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--fg-2);
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-info { background: var(--accent-bg); color: var(--accent); }
+    .badge-muted { background: var(--bg-3); color: var(--fg-2); }
+
+    .banner {
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+    .banner-warn { background: var(--warn-bg); border-color: var(--warn); }
+    .banner-info { background: var(--accent-bg); border-color: var(--accent); }
+    .banner-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .banner-row { display: flex; align-items: center; gap: 10px; }
+    .banner-row.between { justify-content: space-between; }
+
+    .confirm-card {
+      background: var(--bg);
+      border: 1px solid var(--warn);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .confirm-title { font-weight: 600; font-size: 13px; }
+    .confirm-desc { font-size: 12px; color: var(--fg-2); }
+    .confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row.between { justify-content: space-between; }
+    .label { color: var(--fg-2); font-size: 12px; }
+    .sub { font-size: 11.5px; color: var(--fg-2); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+    }
+    .kv {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .kv.full { grid-column: 1 / -1; }
+    .kv span { font-size: 11px; color: var(--fg-2); }
+    .kv strong { font-size: 12px; font-weight: 600; word-break: break-all; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg-2);
+    }
+
+    .alert-inline {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 7px;
+    }
+    .alert-inline.danger { background: var(--danger-bg); color: var(--danger); }
+    .alert-inline.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .mono-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--fg-2);
+      word-break: break-all;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+    .setting-row.col {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .setting-label { font-size: 12.5px; font-weight: 500; }
+    .setting-help { font-size: 11px; color: var(--fg-2); }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .inline-nums {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--fg);
+      color: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 85vw;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.tone-danger { background: var(--danger); color: #fff; }
+    .toast.tone-ok { background: var(--ok); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-wrap">
+        <div class="logo-mark">⟳</div>
+        <div>
+          <h1>Restart Now</h1>
+          <div class="subtitle">Antigravity 桌面版一键重启与关闭（Windows / macOS）</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="status-badge" class="badge badge-muted">加载中…</span>
+        <button id="btn-refresh" class="btn btn-ghost btn-sm" title="刷新预检状态">刷新</button>
+      </div>
+    </div>
+
+    <div id="progress-banner" class="banner hidden"></div>
+    <div id="confirm-box" class="confirm-card hidden"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>快捷操作</span>
+        <span class="sub">安全核验身份 → 优雅退出宿主 → 自动拉起</span>
+      </div>
+      <div class="actions-row">
+        <button id="btn-restart" class="btn btn-primary">⟳ 一键重启</button>
+        <button id="btn-close" class="btn btn-danger-outline">⏻ 仅关闭</button>
+      </div>
+      <div class="sub">重启会中断当前输出与任务，且不会在重启后自动续接会话；「仅关闭」退出后需手动重新打开。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>上次操作回执</span></div>
+      <div id="receipt-body">
+        <div class="sub">正在读取回执…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>重启前预检（只读快照）</span>
+      </div>
+      <div id="preflight-body">
+        <div class="sub">正在探测环境…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>插件设置</span>
+        <span class="sub">修改自动落盘，抗强杀不回弹</span>
+      </div>
+
+      <label class="setting-row">
+        <div>
+          <div class="setting-label">启用重启与关闭（allowRestart）</div>
+          <div class="setting-help">关闭后将拦截所有重启和仅关闭请求</div>
+        </div>
+        <input id="cfg-allow" type="checkbox" checked />
+      </label>
+
+      <label class="setting-row">
+        <div>
+          <div class="setting-label">操作前二次确认（confirm）</div>
+          <div class="setting-help">点击按钮后先弹出面板内确认框，防止误触</div>
+        </div>
+        <input id="cfg-confirm" type="checkbox" checked />
+      </label>
+
+      <label class="setting-row">
+        <div>
+          <div class="setting-label">复用原启动参数（reuseLaunchArgs）</div>
+          <div class="setting-help">重启时尽量保留主进程原有安全参数</div>
+        </div>
+        <input id="cfg-reuse-args" type="checkbox" checked />
+      </label>
+
+      <div class="setting-row col">
+        <div class="setting-label">Antigravity 可执行路径（exePath）</div>
+        <input id="cfg-exe" type="text" placeholder="留空自动推导 Antigravity 可执行路径" />
+        <div class="setting-help">失焦自动校验并保存；留空则自动从运行中主进程或默认安装位置推导</div>
+      </div>
+
+      <div class="inline-nums">
+        <div class="setting-row col">
+          <div class="setting-label">冷却时间（秒）</div>
+          <input id="cfg-cooldown" type="number" min="0" max="300" value="10" />
+        </div>
+        <div class="setting-row col">
+          <div class="setting-label">宿主优雅退出宽限（ms）</div>
+          <input id="cfg-grace" type="number" min="1000" max="60000" step="1000" value="15000" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <!-- __APP_BUNDLE__ -->
+</body>
+</html>
