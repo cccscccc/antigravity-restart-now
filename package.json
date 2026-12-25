@@ -12,13 +12,12 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:ui": "node scripts/build.mjs",
+    "pack:release": "node scripts/pack-release.mjs",
     "test": "node --test test/*.test.mjs"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0"
   },
   "devDependencies": {
     "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
     "esbuild": "^0.25.0"
   }
 }
