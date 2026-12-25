@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "pluginRoot": ".",
+  "categories": ["productivity", "mcp-integrations"],
+  "tags": ["restart", "close", "desktop", "preflight", "mcp-app", "windows", "macos"],
+  "platforms": ["win32", "darwin"],
+  "releaseAsset": "restart-now.tar.gz",
+  "preservePaths": []
+}
